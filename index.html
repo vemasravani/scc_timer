@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chrono - Timer Application</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <main class="app">
+    <header class="header">
+      <h2>◷ CHRONO<span>.</span></h2>
+      <button id="theme-toggle">☀</button>
+    </header>
+
+    <section class="welcome">
+      <p>YOUR PERSONAL TIME SPACE</p>
+      <h1>Make every <span>second</span> count.</h1>
+      <p>Focus deeply. Take control of your time.</p>
+    </section>
+
+    <section class="dashboard">
+
+      <div class="timer-card">
+        <div class="card-heading">
+          <h2 id="mode-heading">Countdown Timer</h2>
+
+          <div class="mode-switch">
+            <button id="countdown-mode" class="active">Countdown</button>
+            <button id="stopwatch-mode">Stopwatch</button>
+          </div>
+        </div>
+
+        <div class="timer-stage">
+          <svg class="progress-ring" viewBox="0 0 300 300">
+            <circle class="ring-track" cx="150" cy="150" r="133"/>
+            <circle class="ring-progress" id="progress-ring" cx="150" cy="150" r="133"/>
+          </svg>
+
+          <div class="timer-readout">
+            <p id="timer-label">TIME REMAINING</p>
+            <h1 id="time-display">00:05:00</h1>
+            <p id="timer-status">Ready to focus</p>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="start-button" class="primary">▶ Start</button>
+          <button id="pause-button" disabled>Ⅱ Pause</button>
+          <button id="resume-button" disabled>▶ Resume</button>
+          <button id="reset-button">↻ Reset</button>
+        </div>
+
+        <div id="completion-message" hidden>
+          ✨ Time is up! Great work!
+        </div>
+      </div>
+
+      <aside class="settings">
+
+        <div class="settings-card" id="countdown-settings">
+          <h2>Set Your Time</h2>
+
+          <div class="time-inputs">
+            <label>
+              <input type="number" id="hours-input"
+                     min="0" max="99" value="0">
+              <span>Hours</span>
+            </label>
+
+            <label>
+              <input type="number" id="minutes-input"
+                     min="0" max="59" value="5">
+              <span>Minutes</span>
+            </label>
+
+            <label>
+              <input type="number" id="seconds-input"
+                     min="0" max="59" value="0">
+              <span>Seconds</span>
+            </label>
+          </div>
+
+          <button id="apply-button" class="apply-button">
+            Apply Time →
+          </button>
+
+          <h3>Quick Presets</h3>
+
+          <div class="presets">
+            <button data-minutes="1">1 Min</button>
+            <button data-minutes="5">5 Min</button>
+            <button data-minutes="10">10 Min</button>
+            <button data-minutes="15">15 Min</button>
+            <button data-minutes="30">30 Min</button>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h2>Preferences</h2>
+
+          <div class="preference">
+            <label for="sound-toggle">Completion Sound</label>
+            <input type="checkbox" id="sound-toggle" checked>
+          </div>
+
+          <p>Current Date: <span id="current-date"></span></p>
+          <p>Current Time: <span id="current-time"></span></p>
+        </div>
+
+      </aside>
+    </section>
+
+    <section class="history-card">
+      <div class="history-heading">
+        <h2>Timer History</h2>
+        <button id="clear-history">Clear History</button>
+      </div>
+
+      <div id="history-list">
+        <p>Your completed sessions will appear here.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>CHRONO © <span id="year"></span></p>
+      <p>Designed for better focus.</p>
+    </footer>
+
+  </main>
+
+</body>
+</html>
